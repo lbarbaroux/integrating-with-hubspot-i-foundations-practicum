@@ -10,7 +10,6 @@ body,
 h1 {}
 
 .add-book {
-
     padding: 0.5rem;
     border: solid 1px lightgrey;
     border-radius: 5px;
@@ -47,13 +46,12 @@ table tbody tr td {
 }
 
 .form-wrapper {
+    margin-top: 2rem;
     font-size: 18px;
     max-width: 768px;
-    margin: 2rem auto;
     padding: 2rem;
     border: solid 1px lightgrey;
     border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
 }
 
 label,
@@ -68,8 +66,12 @@ input[type="text"] {
 }
 
 input[type="submit"] {
-    background-color: lightgrey;
-    border: none;
-    padding: .375rem 1rem;
-    margin-top: 10px;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border: solid 1px lightgrey;
+    border-radius: 5px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    display: block;
 }

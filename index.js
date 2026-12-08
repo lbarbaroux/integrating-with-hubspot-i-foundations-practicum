@@ -14,7 +14,7 @@ const CUSTOM_OBJECT_ID = '2-257152942';
 
 // page d'accueil, liste des livres
 app.get('/', async (req, res) => {
-    const livres = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}?properties=name,author,genre`;
+    const livres = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}?properties=name,author,genre&limit=100`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
@@ -30,12 +30,25 @@ app.get('/', async (req, res) => {
 });
 
 // formulaire
-app.get('/update-cobj', (req, res) => {
-    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
+app.get('/book/add', async (req, res) => {
+    if (!req.query.id) {
+        return res.render('create-update-book', { title: 'Add a book' });
+    }
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+    try {
+        const resp = await axios.get(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.query.id}?properties=name,author,genre`, { headers });
+        res.render('create-update-book', { title: 'Update a book', id: req.query.id, livre: resp.data.properties });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Erreur API');
+    }
 });
 
 // creation d'un livre puis retour a l'accueil
-app.post('/update-cobj', async (req, res) => {
+app.post('/book/create', async (req, res) => {
     const nouveau = {
         properties: {
             "name": req.body.name,
@@ -59,50 +72,26 @@ app.post('/update-cobj', async (req, res) => {
     }
 });
 
-/** 
-* * This is sample code to give you a reference for how you should structure your calls. 
-
-* * App.get sample
-app.get('/contacts', async (req, res) => {
-    const contacts = 'https://api.hubspot.com/crm/v3/objects/contacts';
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    }
-    try {
-        const resp = await axios.get(contacts, { headers });
-        const data = resp.data.results;
-        res.render('contacts', { title: 'Contacts | HubSpot APIs', data });      
-    } catch (error) {
-        console.error(error);
-    }
-});
-
-* * App.post sample
-app.post('/update', async (req, res) => {
-    const update = {
+app.post('/book/update', async (req, res) => {
+    const modifie = {
         properties: {
-            "favorite_book": req.body.newVal
+            "name": req.body.name,
+            "author": req.body.author,
+            "genre": req.body.genre
         }
     }
-
-    const email = req.query.email;
-    const updateContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     };
-
-    try { 
-        await axios.patch(updateContact, update, { headers } );
-        res.redirect('back');
-    } catch(err) {
+    try {
+        await axios.patch(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.body.id}`, modifie, { headers });
+        res.redirect('/');
+    } catch (err) {
         console.error(err);
+        res.status(500).send('Erreur API');
     }
-
 });
-*/
-
 
 // * Localhost
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));

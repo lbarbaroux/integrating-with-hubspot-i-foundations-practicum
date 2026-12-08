@@ -6,17 +6,20 @@ html
         link(rel="stylesheet", href="/css/style.css")
     body
         main.main
-            h1 Books
-            a.add-book(href="/update-cobj") Add a book
+            h1 Books (#{data.length})
+            a.add-book(href="/book/add") Add a book
             table
                 thead
                     tr
                         th Produit
                         th Auteur
                         th Genre
+                        th Actions
                 tbody
                     each livre in data
                         tr
                             td #{livre.properties.name}
                             td #{livre.properties.author}
                             td #{livre.properties.genre}
+                            td
+                                a.update-book(href="/book/add?id=" + livre.id) Update book
