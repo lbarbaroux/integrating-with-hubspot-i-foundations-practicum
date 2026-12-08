@@ -7,12 +7,19 @@ body,
     padding: 0;
 }
 
-h1 {
-    margin: 1rem;
-}
+h1 {}
 
-.ajout {
-    margin: 0 1rem;
+.add-book {
+
+    padding: 0.5rem;
+    border: solid 1px lightgrey;
+    border-radius: 5px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
 }
 
 .main {
