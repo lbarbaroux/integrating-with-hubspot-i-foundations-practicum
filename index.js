@@ -31,7 +31,7 @@ app.get('/', async (req, res) => {
 });
 
 // Form to add or update a book
-app.get('/book/add', async (req, res) => {
+app.get('/book/form', async (req, res) => {
     if (!req.query.id) {
         return res.render('create-update-book', { title: 'Add a book' });
     }

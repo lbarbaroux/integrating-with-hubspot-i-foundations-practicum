@@ -7,7 +7,7 @@ html
     body
         main.main
             h1 Books (#{data.length})
-            a.add-book(href="/book/add") Add a book
+            a.add-book(href="/book/form") Add a book
             if data.length
                 table
                     thead
@@ -23,6 +23,6 @@ html
                                 td #{livre.properties.author}
                                 td #{livre.properties.genre}
                                 td
-                                    a.update-book(href="/book/add?id=" + livre.id) Update book
+                                    a.update-book(href="/book/form?id=" + livre.id) Update book
             else
                 p.empty No books found
