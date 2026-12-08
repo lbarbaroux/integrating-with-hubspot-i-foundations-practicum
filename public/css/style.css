@@ -88,3 +88,8 @@ input[type="submit"] {
     font-size: 18px;
     display: block;
 }
+
+.empty {
+    margin-top: 2rem;
+    font-size: 18px;
+}
