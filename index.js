@@ -8,7 +8,8 @@ app.use(express.static(__dirname + '/public'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
+
+const PORT = process.env.PORT || 3000;
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 const CUSTOM_OBJECT_ID = '2-257152942';
 const HUBSPOT_HEADERS = {
@@ -16,20 +17,20 @@ const HUBSPOT_HEADERS = {
     'Content-Type': 'application/json'
 };
 
-// page d'accueil, liste des livres
+// Homepage, list of books
 app.get('/', async (req, res) => {
     const livres = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}?properties=name,author,genre&limit=100`;
     try {
         const resp = await axios.get(livres, { headers: HUBSPOT_HEADERS });
         const data = resp.data.results;
-        res.render('homepage', { title: 'Livres | HubSpot APIs', data });
+        res.render('homepage', { title: 'Books | HubSpot APIs', data });
     } catch (error) {
         console.error(error);
-        res.status(500).send('Erreur API');
+        res.status(500).send('API Error');
     }
 });
 
-// formulaire
+// Form to add or update a book
 app.get('/book/add', async (req, res) => {
     if (!req.query.id) {
         return res.render('create-update-book', { title: 'Add a book' });
@@ -39,11 +40,11 @@ app.get('/book/add', async (req, res) => {
         res.render('create-update-book', { title: 'Update a book', id: req.query.id, livre: resp.data.properties });
     } catch (err) {
         console.error(err);
-        res.status(500).send('Erreur API');
+        res.status(500).send('API Error');
     }
 });
 
-// creation d'un livre puis retour a l'accueil
+// Create a book and redirect to the homepage
 app.post('/book/create', async (req, res) => {
     const nouveau = {
         properties: {
@@ -59,10 +60,11 @@ app.post('/book/create', async (req, res) => {
         res.redirect('/');
     } catch (err) {
         console.error(err);
-        res.status(500).send('Erreur API');
+        res.status(500).send('API Error');
     }
 });
 
+// Update a book and redirect to the homepage
 app.post('/book/update', async (req, res) => {
     const modifie = {
         properties: {
@@ -76,9 +78,9 @@ app.post('/book/update', async (req, res) => {
         res.redirect('/');
     } catch (err) {
         console.error(err);
-        res.status(500).send('Erreur API');
+        res.status(500).send('API Error');
     }
 });
 
-// * Localhost
-app.listen(3000, () => console.log('Listening on http://localhost:3000'));
+// Start the server
+app.listen(PORT, () => console.log('Listening on http://localhost:3000'));
