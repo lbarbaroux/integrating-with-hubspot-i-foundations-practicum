@@ -11,16 +11,16 @@ app.use(express.json());
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 const CUSTOM_OBJECT_ID = '2-257152942';
+const HUBSPOT_HEADERS = {
+    Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+    'Content-Type': 'application/json'
+};
 
 // page d'accueil, liste des livres
 app.get('/', async (req, res) => {
     const livres = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}?properties=name,author,genre&limit=100`;
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    }
     try {
-        const resp = await axios.get(livres, { headers });
+        const resp = await axios.get(livres, { headers: HUBSPOT_HEADERS });
         const data = resp.data.results;
         res.render('homepage', { title: 'Livres | HubSpot APIs', data });
     } catch (error) {
@@ -34,12 +34,8 @@ app.get('/book/add', async (req, res) => {
     if (!req.query.id) {
         return res.render('create-update-book', { title: 'Add a book' });
     }
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
     try {
-        const resp = await axios.get(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.query.id}?properties=name,author,genre`, { headers });
+        const resp = await axios.get(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.query.id}?properties=name,author,genre`, { headers: HUBSPOT_HEADERS });
         res.render('create-update-book', { title: 'Update a book', id: req.query.id, livre: resp.data.properties });
     } catch (err) {
         console.error(err);
@@ -58,13 +54,8 @@ app.post('/book/create', async (req, res) => {
     }
 
     const creerLivre = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
-
     try {
-        await axios.post(creerLivre, nouveau, { headers });
+        await axios.post(creerLivre, nouveau, { headers: HUBSPOT_HEADERS });
         res.redirect('/');
     } catch (err) {
         console.error(err);
@@ -80,12 +71,8 @@ app.post('/book/update', async (req, res) => {
             "genre": req.body.genre
         }
     }
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
     try {
-        await axios.patch(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.body.id}`, modifie, { headers });
+        await axios.patch(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.body.id}`, modifie, { headers: HUBSPOT_HEADERS });
         res.redirect('/');
     } catch (err) {
         console.error(err);
