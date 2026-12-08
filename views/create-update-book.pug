@@ -10,7 +10,7 @@ html
             .form-wrapper
                 if id
                     form(action="/book/update", method="post")
-                        input(type="text", name="id", id="id", value=id)
+                        input(type="hidden", name="id", id="id", value=id)
                         label(for="name") Name
                         input(type="text", name="name", id="name", value=livre.name, required)
                         label(for="author") Author
