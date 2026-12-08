@@ -46,7 +46,7 @@ app.get('/book/form', async (req, res) => {
 
 // Create a book and redirect to the homepage
 app.post('/book/create', async (req, res) => {
-    const nouveau = {
+    const payload = {
         properties: {
             "name": req.body.name,
             "author": req.body.author,
@@ -54,9 +54,9 @@ app.post('/book/create', async (req, res) => {
         }
     }
 
-    const creerLivre = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
+    const createBookEndpoint = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}`;
     try {
-        await axios.post(creerLivre, nouveau, { headers: HUBSPOT_HEADERS });
+        await axios.post(createBookEndpoint, payload, { headers: HUBSPOT_HEADERS });
         res.redirect('/');
     } catch (err) {
         console.error(err);
@@ -66,15 +66,16 @@ app.post('/book/create', async (req, res) => {
 
 // Update a book and redirect to the homepage
 app.post('/book/update', async (req, res) => {
-    const modifie = {
+    const payload = {
         properties: {
             "name": req.body.name,
             "author": req.body.author,
             "genre": req.body.genre
         }
     }
+    const updateBookEndpoint = `https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.body.id}`;
     try {
-        await axios.patch(`https://api.hubapi.com/crm/v3/objects/${CUSTOM_OBJECT_ID}/${req.body.id}`, modifie, { headers: HUBSPOT_HEADERS });
+        await axios.patch(updateBookEndpoint, payload, { headers: HUBSPOT_HEADERS });
         res.redirect('/');
     } catch (err) {
         console.error(err);
